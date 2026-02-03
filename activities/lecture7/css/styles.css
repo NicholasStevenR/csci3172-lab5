@@ -1,0 +1,252 @@
+/* General Stylings for Page */
+/* ========================= */
+body {
+	font-family: 'Helvetica', Arial, sans-serif;
+	font-size: 16px;
+	line-height: 1.5;
+	color: #2c3e50;
+	background-color: #f1f2f6;
+}
+
+/* Headings */
+h1, h2, h3 {
+	font-family: Futura, Helvetica, Arial, sans-serif;
+	color: #34495e;
+}
+
+h1 {
+	font-size: 2em;
+	float: left;
+	width: 45%;
+}
+
+h1 a {
+	text-decoration: none;
+	color: #2980b9;
+}
+
+h1 a img {
+	border: none; 
+}
+
+h2 {
+	font-size: 1.5em;
+}
+
+h3 {
+	font-size: 1.2em;
+}
+
+/* Content */
+p.why, p.disclaimer {
+	font-size: .8em;
+	font-style: italic;
+}
+
+p.why a, p.disclaimer a {
+	text-decoration: none;
+	color: #2980b9;
+}
+
+p.why {
+	float: left;
+	margin-left: 1em;
+	margin-top: .5em;
+}
+
+p.create {
+	font-style: italic;
+	padding-top: 1em;
+	border-top: solid #ecf0f1 thin;
+}
+
+p.create a, p.create a:link, p.create a:visited {
+	text-decoration: none;
+	color: #2980b9;
+}
+p.create a:hover, p.create a:active {
+	border-bottom: solid #2980b9 thin;
+}
+
+hr {
+	display: none;
+}
+
+
+/* Navigation */
+/* ========== */
+
+/* To create a horizontal nav bar, we must float all the nested elements: nav, ul, li */
+/* Since we are floating these elements, we also need to provide a width to each */
+nav { 
+	margin-top: 20px;
+	float: left;
+	width: 45%;
+}
+
+/* We are floating ul to the right because that is where I want the list to line up to */
+/* This is also where I need to remove the bullets from each list item, since CSS cascades down, then li will inherit these rules */
+nav ul {
+	float: right;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	list-style-position: inside;
+	list-style: none;
+}
+
+nav ul li {
+	float: left;
+	margin-right: 1em;
+}
+
+/* Any styling to make your links look like buttons always go on the anchor tag itself */
+/* If you notice, all the previous selectors just have rules that affect its box model properties */
+nav ul li a, nav ul li a:link, nav ul li a:visited {
+	float: left;
+	display: block;
+	padding: 1em;
+	background: #2980b9;
+	color: #fff;
+	font-weight: bold;
+	text-decoration: none;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+}
+
+nav ul li a:hover, nav ul li a:active {
+	background: #3498db;
+	color: #ecf0f1;
+}
+
+
+/* Form Stylings */
+/* ============= */
+input {
+	padding: 1em;
+	font-family: Arial, sans-serif;
+	font-style: italic;
+	width: 200px;
+	border: solid #ddd thin;
+	color: #2c3e50;
+	background: #ecf0f1;
+}
+
+input:focus {
+	background: #fff;
+}
+
+input.email {
+	width: 438px;
+}
+p.radio {
+	width: 55%;
+	margin-top: 4em;
+	padding-left: 0;
+	clear: both;
+}
+p.radio input {
+	width: auto;
+	margin-left: 2em;
+	margin-right: 1em;
+	border: solid #ddd thin;
+}
+p.radio input.first-radio {
+	margin-left: 0;
+}
+
+select {
+	width: 5em;
+	height: 2em;
+	float: left;
+	border: solid #ddd thin;
+}
+
+select.birthdate {
+	margin-right: .5em;
+}
+
+input[type="submit"] {
+	background: #16a085;
+	color: #fff;
+	font-weight: bold;
+	font-size: 1.2em;
+	text-transform: capitalize;
+}
+
+button {
+	padding: 0.9em 1.2em;
+	font-family: Arial, sans-serif;
+	font-weight: bold;
+	border: solid #16a085 thin;
+	background: #16a085;
+	color: #fff;
+	cursor: pointer;
+}
+
+button:hover, button:active {
+	background: #1abc9c;
+	border-color: #1abc9c;
+}
+
+.calc-buttons, .array-buttons {
+	margin: 0.5em 0 1em;
+}
+
+.calc-buttons button {
+	margin-right: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.result {
+	margin: 0.5em 0 1em;
+	font-weight: bold;
+	color: #2c3e50;
+}
+
+
+/* 2-Column Layout */
+/* =============== */
+
+/* Main Wrapper */
+#wrapper {
+	padding: 10px;
+	width: 1024px;
+	margin: 20px auto;
+	background: #fff;
+	border: solid #eee 2px;
+}
+
+/* Header Section */
+header {
+	width: 100%;
+	float: left;
+	padding-top: 30px;
+}
+
+header:after {
+	content: "";
+	display: table;
+	clear: both;
+}
+
+/* Main Content Section */
+#col_1 {
+	width: 45%;
+	float: left;
+	margin-right: 2em;
+
+}
+
+#col_2 {
+	width: 50%;
+	float: left;
+}
+
+/* We're clearing the float here instead of on line 202 because we need to clear the float after col_1 and col_2 have been floated */
+/* if we cleared it on line 202 then our columns would never be floated */
+#wrapper:after {
+	content: "";
+	display: table;
+	clear: both;
+}
