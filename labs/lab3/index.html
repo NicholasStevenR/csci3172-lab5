@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Timberlea Arcana | Inventory Management System</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero__text">
+          <p class="eyebrow">CSCI 3172 - Lab 3 - Inventory Management System</p>
+          <h1>Timberlea Arcana</h1>
+          <p class="tagline">
+            A curated catalog of enchanted goods. Manage stock, pricing, and
+            categories with confidence.
+          </p>
+        </div>
+        <div class="hero__meta">
+          <div class="stat">
+            <span class="stat__value" id="stat-distinct">0</span>
+            <span class="stat__label">Distinct Items</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value" id="stat-units">0</span>
+            <span class="stat__label">Total Units</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value" id="stat-value">$0.00</span>
+            <span class="stat__label">Inventory Value</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel" aria-labelledby="panel-controls">
+          <h2 id="panel-controls">Inventory Controls</h2>
+          <p class="panel__hint">
+            Add new items, remove existing ones, search the catalog, or apply a
+            discount to everything on display.
+          </p>
+
+          <form id="add-form" class="form">
+            <h3>Add Item</h3>
+            <label class="field">
+              <span>Name</span>
+              <input type="text" id="add-name" required placeholder="Starlight Elixir" />
+            </label>
+            <label class="field">
+              <span>Type</span>
+              <input list="type-list" id="add-type" required placeholder="Potion" />
+              <datalist id="type-list">
+                <option value="Potion"></option>
+                <option value="Wand"></option>
+                <option value="Relic"></option>
+                <option value="Instrument"></option>
+                <option value="Scroll"></option>
+                <option value="Crystal"></option>
+              </datalist>
+            </label>
+            <label class="field">
+              <span>Price</span>
+              <input type="number" id="add-price" min="0" step="0.01" required placeholder="24.99" />
+            </label>
+            <label class="field">
+              <span>Quantity</span>
+              <input type="number" id="add-quantity" min="0" step="1" required placeholder="6" />
+            </label>
+            <label class="field">
+              <span>Description</span>
+              <textarea id="add-description" rows="3" required placeholder="Brief item notes"></textarea>
+            </label>
+            <button class="btn btn--primary" type="submit">Add to Inventory</button>
+          </form>
+
+          <div class="form">
+            <h3>Remove Item</h3>
+            <label class="field">
+              <span>Item Name</span>
+              <input type="text" id="remove-name" placeholder="Enter exact item name" />
+            </label>
+            <button class="btn" id="remove-btn" type="button">Remove Item</button>
+          </div>
+
+          <div class="form">
+            <h3>Search Items</h3>
+            <label class="field">
+              <span>Query</span>
+              <input type="text" id="search-query" placeholder="Search by name or type" />
+            </label>
+            <div class="button-row">
+              <button class="btn" id="search-btn" type="button">Search</button>
+              <button class="btn btn--ghost" id="clear-search-btn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="form">
+            <h3>Apply Discount</h3>
+            <label class="field">
+              <span>Discount %</span>
+              <input type="number" id="discount-value" min="1" max="90" step="1" placeholder="10" />
+            </label>
+            <button class="btn" id="discount-btn" type="button">Apply Discount</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="panel-inventory">
+          <div class="panel__header">
+            <div>
+              <h2 id="panel-inventory">Inventory List</h2>
+              <p class="panel__hint" id="inventory-title">All items in stock</p>
+            </div>
+            <div class="button-row">
+              <button class="btn btn--ghost" id="list-btn" type="button">List All</button>
+              <button class="btn btn--ghost" id="total-btn" type="button">Total Value</button>
+              <button class="btn btn--ghost" id="group-btn" type="button">Group by Type</button>
+              <button class="btn btn--ghost" id="duplicate-btn" type="button">Find Duplicates</button>
+            </div>
+          </div>
+
+          <div id="message" class="message" role="status" aria-live="polite"></div>
+
+          <div id="inventory-list" class="inventory"></div>
+          <p id="inventory-empty" class="empty" hidden>No items match this view.</p>
+
+          <div class="summary">
+            <div>
+              <h3>Inventory Value</h3>
+              <p id="total-value" class="summary__value">$0.00</p>
+            </div>
+            <div>
+              <h3>Last Action</h3>
+              <p id="last-action" class="summary__value">Ready.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="panel-categories">
+          <h2 id="panel-categories">Category Overview</h2>
+          <p class="panel__hint">
+            Items are grouped by their type. Use this to spot balance issues or
+            missing categories.
+          </p>
+          <div id="category-view" class="categories">
+            <p class="empty">Select "Group by Type" to view categories.</p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="panel-duplicates">
+          <h2 id="panel-duplicates">Duplicate Check</h2>
+          <p class="panel__hint">
+            Duplicates are items that share the same name. They will be highlighted
+            in the inventory list.
+          </p>
+          <div id="duplicate-view" class="duplicates">
+            <p class="empty">Select "Find Duplicates" to scan the inventory.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Built by Nicholas Steven - CSCI 3172</p>
+      </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
