@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Detail - Lab 2</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/student.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header compact">
+      <div class="container">
+        <p class="eyebrow">CSCI 3172 - Lab 2</p>
+        <h1 id="student-title">Student Detail</h1>
+        <p class="subtitle">Assessment grades and weighted averages per course.</p>
+        <div class="nav-links">
+          <a class="button" href="index.html">Back to Grade Book</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="card-header">
+          <h2>Assessment Breakdown</h2>
+          <p class="muted">Missing grades are shown as \"--\" and ignored in averages.</p>
+        </div>
+        <div id="student-sections" class="course-grid"></div>
+      </section>
+
+      <section class="card info-grid">
+        <div>
+          <h3>Weights</h3>
+          <p>Assignments 30%, Quizzes 20%, Exams 50%.</p>
+        </div>
+        <div>
+          <h3>Console Output</h3>
+          <p>Detailed student data is also logged to the browser console.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Lab 2 - Student Detail - JavaScript ES6</p>
+      </div>
+    </footer>
+  </body>
+</html>

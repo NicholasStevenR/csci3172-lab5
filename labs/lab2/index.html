@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab 2 Grade Book</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <p class="eyebrow">CSCI 3172 - Lab 2</p>
+        <h1>Class Grade Book</h1>
+        <p class="subtitle">
+          JavaScript ES6 data practice: arrays, control flow, calculated averages, and
+          letter-grade conversion.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="card-header">
+          <h2>Term Overview</h2>
+          <p class="muted">Missing grades are shown as \"--\" and ignored in averages.</p>
+        </div>
+        <div class="table-wrap">
+          <table aria-label="Grade book table">
+            <thead>
+              <tr>
+                <th scope="col">Student Name</th>
+                <th scope="col">Course 1</th>
+                <th scope="col">Course 2</th>
+                <th scope="col">Course 3</th>
+                <th scope="col">Course 4</th>
+                <th scope="col">Avg. Number Grade</th>
+                <th scope="col">Avg. Letter Grade</th>
+              </tr>
+            </thead>
+            <tbody id="gradebook-body"></tbody>
+          </table>
+        </div>
+        <p class="note">
+          Click on a highlighted student name to view detailed assessment grades.
+        </p>
+      </section>
+
+      <section class="card info-grid">
+        <div>
+          <h3>Assessment Breakdown</h3>
+          <p>
+            Each course uses three assignments (30%), two quizzes (20%), and two exams (50%).
+            Detailed pages show assessment grades plus weighted averages per category.
+          </p>
+        </div>
+        <div>
+          <h3>Console Output</h3>
+          <p>
+            All student data is logged to the browser console. Open DevTools and check
+            the Console tab.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Lab 2 - Grade Book - JavaScript ES6</p>
+      </div>
+    </footer>
+  </body>
+</html>
