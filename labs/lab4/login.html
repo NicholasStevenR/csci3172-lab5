@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 4 Login | CSCI 3172</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="card">
+      <header class="card-header">
+        <p class="eyebrow">CSCI 3172 Lab 4</p>
+        <h1>User Login</h1>
+        <p class="subtitle">Simulate successful and unsuccessful logins using the JSON user database.</p>
+      </header>
+
+      <form id="loginForm" novalidate>
+        <div class="field-group" id="loginIdGroup">
+          <label for="loginIdentifier">Username or Email</label>
+          <input id="loginIdentifier" name="loginIdentifier" type="text" autocomplete="username" required>
+          <p class="field-message" id="loginIdentifierMessage" aria-live="polite"></p>
+        </div>
+
+        <div class="field-group" id="loginPasswordGroup">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="loginPassword" type="password" autocomplete="current-password" required>
+          <p class="field-message" id="loginPasswordMessage" aria-live="polite"></p>
+        </div>
+
+        <button class="button" type="submit">Login</button>
+      </form>
+
+      <p class="banner" id="loginBanner" aria-live="polite"></p>
+
+      <footer class="card-footer">
+        <p>Need a new account? <a href="index.html">Register Here</a></p>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

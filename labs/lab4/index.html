@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 4 Registration | CSCI 3172</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="card">
+      <header class="card-header">
+        <p class="eyebrow">CSCI 3172 Lab 4</p>
+        <h1>Create Account</h1>
+        <p class="subtitle">Register a new user in the in-memory JSON user database.</p>
+      </header>
+
+      <form id="registrationForm" novalidate>
+        <div class="field-group" id="emailGroup">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <small class="hint">Must be valid and use a TLD between 2 and 8 letters.</small>
+          <p class="field-message" id="emailMessage" aria-live="polite"></p>
+        </div>
+
+        <div class="field-group" id="usernameGroup">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" required>
+          <small class="hint">Cannot start with a number and only letters, digits, or underscore.</small>
+          <p class="field-message" id="usernameMessage" aria-live="polite"></p>
+        </div>
+
+        <div class="field-group" id="passwordGroup">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" required>
+          <small class="hint">Min 12 chars with uppercase, lowercase, number, and special character.</small>
+          <p class="field-message" id="passwordMessage" aria-live="polite"></p>
+        </div>
+
+        <div class="field-group" id="confirmPasswordGroup">
+          <label for="confirmPassword">Confirm Password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+          <p class="field-message" id="confirmPasswordMessage" aria-live="polite"></p>
+        </div>
+
+        <button class="button" type="submit">Register User</button>
+      </form>
+
+      <p class="banner" id="registrationBanner" aria-live="polite"></p>
+
+      <footer class="card-footer">
+        <p>Already have an account? <a href="login.html">Go to Login</a></p>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>
