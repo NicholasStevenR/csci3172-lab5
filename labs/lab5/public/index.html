@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pantry Compass | Recipe Recommender</title>
+    <meta
+      name="description"
+      content="A recipe recommender that matches pantry ingredients, dietary preferences, and cuisine filters to curated meal suggestions."
+    >
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="page-shell">
+      <header class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">CSCI 3172 Lab 5 · Recipe Adventure</p>
+          <h1 id="hero-title">Pantry Compass</h1>
+          <p class="hero-lead">
+            Turn a few ingredients and dietary preferences into focused recipe recommendations.
+            The interface pulls live ingredient, cuisine, and meal-style data from TheMealDB, then asks the Node server to score the best matches.
+          </p>
+          <ul class="hero-points" aria-label="Application highlights">
+            <li>Client-side ingredient autocomplete powered by TheMealDB</li>
+            <li>Server-side filtering, scoring, and dietary compatibility checks</li>
+            <li>Accessible form controls, feedback states, and responsive recipe cards</li>
+          </ul>
+        </div>
+
+        <aside class="hero-panel" aria-labelledby="summary-heading">
+          <p class="panel-kicker">How it works</p>
+          <h2 id="summary-heading">Three-step recommendation flow</h2>
+          <ol class="panel-steps">
+            <li>Add pantry items or skip directly to cuisine and meal style filters.</li>
+            <li>Choose a dietary rule such as vegetarian, gluten-free, or dairy-free.</li>
+            <li>Request recommendations and inspect the match reasons for each meal.</li>
+          </ol>
+        </aside>
+      </header>
+
+      <main id="main-content" class="main-grid">
+        <section class="control-panel" aria-labelledby="filters-title">
+          <div class="section-heading">
+            <p class="section-tag">Planner</p>
+            <h2 id="filters-title">Build your meal brief</h2>
+          </div>
+
+          <form id="recipe-form" class="planner-form" novalidate>
+            <fieldset class="planner-group ingredient-group">
+              <legend>Pantry ingredients</legend>
+              <p class="group-hint">Add up to four ingredients for a tighter match score.</p>
+              <div class="ingredient-entry">
+                <label class="sr-only" for="ingredient-input">Ingredient</label>
+                <input
+                  id="ingredient-input"
+                  name="ingredient-input"
+                  type="text"
+                  list="ingredient-suggestions"
+                  autocomplete="off"
+                  placeholder="Try tomato, chickpeas, salmon..."
+                >
+                <datalist id="ingredient-suggestions"></datalist>
+                <button type="button" id="add-ingredient-button" class="secondary-button">Add ingredient</button>
+              </div>
+              <p id="ingredient-help" class="assistive-copy">Press Add ingredient or Enter to pin an ingredient.</p>
+              <div id="ingredient-chip-list" class="chip-list" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset class="planner-group selector-grid">
+              <legend>Filters</legend>
+
+              <label class="field-label" for="diet-select">
+                Dietary preference
+                <select id="diet-select" name="diet">
+                  <option value="any">No restriction</option>
+                  <option value="vegetarian">Vegetarian</option>
+                  <option value="vegan">Vegan</option>
+                  <option value="glutenFree">Gluten-free</option>
+                  <option value="dairyFree">Dairy-free</option>
+                </select>
+              </label>
+
+              <label class="field-label" for="area-select">
+                Cuisine
+                <select id="area-select" name="area">
+                  <option value="">Any cuisine</option>
+                </select>
+              </label>
+
+              <label class="field-label" for="category-select">
+                Meal style
+                <select id="category-select" name="category">
+                  <option value="">Any meal style</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <div class="planner-actions">
+              <button type="submit" id="submit-button" class="primary-button">Recommend recipes</button>
+              <button type="button" id="reset-button" class="ghost-button">Reset filters</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="feedback-panel" aria-labelledby="results-title">
+          <div class="section-heading compact">
+            <p class="section-tag">Results</p>
+            <h2 id="results-title">Recommendation board</h2>
+          </div>
+
+          <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+            Add your filters to start building recommendations.
+          </div>
+
+          <div id="results-summary" class="results-summary" hidden>
+            <h3 id="summary-headline">Ready to search</h3>
+            <p id="summary-details"></p>
+          </div>
+
+          <div id="error-panel" class="error-panel" role="alert" hidden></div>
+
+          <div id="loading-panel" class="loading-panel" hidden>
+            <div class="loading-orbit" aria-hidden="true"></div>
+            <p>Scoring recipe matches and checking dietary fit...</p>
+          </div>
+
+          <div id="results-grid" class="results-grid" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="recipe-card-template">
+      <article class="recipe-card">
+        <img class="recipe-image" alt="">
+        <div class="recipe-body">
+          <div class="recipe-topline">
+            <p class="recipe-meta"></p>
+            <span class="recipe-score"></span>
+          </div>
+          <h3 class="recipe-title"></h3>
+          <p class="recipe-reasons"></p>
+          <ul class="pill-list recipe-diets"></ul>
+          <div class="match-columns">
+            <div>
+              <h4>Pantry hits</h4>
+              <p class="matched-copy"></p>
+            </div>
+            <div>
+              <h4>Missing ingredients</h4>
+              <p class="missing-copy"></p>
+            </div>
+          </div>
+          <details>
+            <summary>Show cooking notes</summary>
+            <p class="recipe-instructions"></p>
+          </details>
+          <div class="recipe-links"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/scripts/ui-helpers.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
